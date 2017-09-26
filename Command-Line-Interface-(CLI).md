@@ -24,15 +24,17 @@ Prints out available commands.
 Initializes a new database with the given name.
 
 ### `import -database <name> [file [file2] ...]`         
-Imports image files into the database.  
-The specified path for the file(s) can contain wildcards (e.g. `/dir/*.jpg`)
+Imports documents into the database.  
+The specified path for the file(s) can contain wildcards (e.g. `/dir/*.jpg`).  
+The filename of the document is used to set the initial title of the document.   
+All imported documents are presented by the [[web interface]] as _New_, so they can easily be tagged with keywords and assigned a meaningful name.
 
 Optional options:
 
 `-date [[DD.]MM.]YYYY`
 
-Sets the timestamp for the imported document to the specified date. Default is the current date at the time of import.  
-It is possible to omit the day of month or day and month, e.g. `-date 05.2016` sets the import date to 01.05.2016 and `-date 2016` sets the import date to 01.01.2016. The date of the document can be used as a search criteria!
+Sets the reference date for the imported document to the specified date. Default is the current date at the time of import.  
+It is possible to omit the day of month or day and month, e.g. `-date 05.2016` sets the import date to 01.05.2016 and `-date 2016` sets the import date to 01.01.2016. The reference date of the document can be used as a search criteria!
 
 This option is useful for example to import all invoices for a given month at the end of the year.
 
@@ -43,10 +45,10 @@ The default behavior is to delete the documents!
 
 `-tags tag[,tag2,...]`
 
-Sets the given keywords for all imported documents (e.g. `-tags recipe,cake`)
+Sets the given keywords for all imported documents (e.g. `-tags recipe,cake`).
 
 ### `purge -database <name>`          
-Removes canceled documents from the given database.
+Removes documents that have been marked by the [[web interface]] as _Canceled_ (to be deleted) from the given database.
 
 ### `export -database <name>`         
 Exports images and metadata from the given database.
