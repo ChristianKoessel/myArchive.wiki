@@ -1,2 +1,1 @@
-***
-_myArchive_ - Personal document archive
+_myArchive_ - Simple personal document archive
