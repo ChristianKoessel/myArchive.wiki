@@ -7,9 +7,9 @@
 
 ***
 ## Current Dependencies #
-* [Thumbnailator](https://github.com/coobird/thumbnailator)
-* [UNIREST](https://github.com/Mashape/unirest-java)
+* [Thumbnailator - thumbnail generation library](https://github.com/coobird/thumbnailator)
+* [Unirest - Lightweight HTTP Request Client Library](https://github.com/Mashape/unirest-java)
 * [Apache Commons CLI](https://commons.apache.org/proper/commons-cli/)
-* [Jackson](https://github.com/FasterXML/jackson-databind)
+* [Jackson - ObjectMapper](https://github.com/FasterXML/jackson-databind)
 * [JSON](https://github.com/stleary/JSON-java/)
-* [Log4j](https://logging.apache.org/log4j/2.x/)
+* [Apache Log4j](https://logging.apache.org/log4j/2.x/)
