@@ -6,7 +6,7 @@ The command line interface (CLI) is written in Java and is intended for administ
 * Configuration of the database connection (see [[Configuration File|Command Line Interface (CLI)#configuration-file]])
 
 # Usage
-## `myarchive [command] [options] [file [file2 [file3] ...]]`  
+## `myarchive [command] [options] [file [file2] ...]`  
 
 ## Common Options
 ### `-help`
@@ -23,17 +23,36 @@ Prints out available commands.
 ### `init -database <name>`           
 Initializes a new database with the given name.
 
-`import`         
-imports given files into database
+### `import -database <name> [file [file2] ...]`         
+Imports image files into the database.  
+The specified path for the file(s) can contain wildcards (e.g. `/dir/*.jpg`)
 
-`purge`          
-removes canceled documents from a given database
+Optional options:
 
-`export`         
-exports images and metadata from a given database
+`-date [[DD.]MM.]YYYY`
 
-`info`           
-prints out system and database status information
+Sets the timestamp for the imported document to the specified date. Default is the current date at the time of import.  
+It is possible to omit the day of month or day and month, e.g. `-date 05.2016` sets the import date to 01.05.2016 and `-date 2016` sets the import date to 01.01.2016. The date of the document can be used as a search criteria!
+
+This option is useful for example to import all invoices for a given month at the end of the year.
+
+`-keep`
+
+Prevents the importer to locally delete the documents after a successful import into the database.  
+The default behavior is to delete the documents!
+
+`-tags tag[,tag2,...]`
+
+Sets the given keywords for all imported documents (e.g. `-tags recipe,cake`)
+
+### `purge -database <name>`          
+Removes canceled documents from the given database.
+
+### `export -database <name>`         
+Exports images and metadata from the given database.
+
+### `info -database <name>`           
+Prints out system and database status information.
 
 ## Configuration file
 Some general options have to be configured in the properties file `myarchive.properties`.
@@ -44,7 +63,7 @@ Some general options have to be configured in the properties file `myarchive.pro
 e.g. `couchdb.url=http://localhost:5984`
 
 ### Login for CouchDB
-`couchdb.username=<user>`
+`couchdb.username=<user>`  
 `couchdb.password=<password>`
 
 The specified user must have admins access to create or delete databases.  
