@@ -48,7 +48,7 @@ The default behavior is to delete the documents!
 Sets the given keywords for all imported documents (e.g. `-tags recipe,cake`).
 
 ### `purge -database <name>`          
-Removes documents that have been marked by the [[web interface]] as _Canceled_ (to be deleted) from the given database.
+Removes all documents that have been marked by the [[web interface]] as _Canceled_ (to be deleted) from the given database.
 
 ### `export -database <name>`         
 Exports images and metadata from the given database.
